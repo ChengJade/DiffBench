@@ -1,0 +1,28 @@
+Carefully compare Image 1, the reference image, with Image 2, the candidate image.
+Identify all reliably visible visual differences between the two images.
+
+Inspect the complete images and consider all four aspects:
+- Layout: page geometry, major regions, columns, sections, and overall composition.
+- Relation: position, alignment, spacing, overlap, containment, flow, and wrapping.
+- Content Integrity: missing, added, changed, incorrect, clipped, obscured, or incomplete semantic content.
+- Visual Properties: color, typography, size, shape, borders, opacity, shadows, and effects.
+
+Requirements:
+- Return one item per distinct visual difference.
+- Report every reliably visible difference; the count is not fixed.
+- Do not combine independent differences or duplicate descriptions.
+- Do not infer causes, intent, or unsupported differences.
+- Identify affected elements using visible content, role, appearance, and location.
+- Every description must use exactly this form:
+  "In the reference image, ... In the candidate image, ..."
+- Keep each description concise, preferably one or two sentences.
+
+Return JSON only:
+{
+  "differences": [
+    {
+      "id": "d1",
+      "description": "In the reference image, ... In the candidate image, ..."
+    }
+  ]
+}

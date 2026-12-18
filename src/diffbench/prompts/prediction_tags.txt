@@ -1,0 +1,27 @@
+You are assigning hierarchical DiffBench evaluation tags to model-predicted visual differences.
+
+Assign every applicable primary dimension and, under each assigned dimension, every applicable subdimension. Tags are multi-label. Preserve each prediction ID exactly. Do not rewrite, split, merge, add, or remove predictions.
+
+TAXONOMY
+{taxonomy}
+
+PREDICTIONS
+{predictions}
+
+Return a JSON object only:
+{
+  "prediction_tags": [
+    {
+      "prediction_id": "p1",
+      "evaluation_dimension_reasoning": [
+        {
+          "dimension": "relation",
+          "reasoning": "Brief reason.",
+          "subdimensions": ["position"]
+        }
+      ]
+    }
+  ]
+}
+
+Return exactly one row for every prediction ID and no unknown IDs. Every row must have at least one primary dimension and at least one legal subdimension under each assigned dimension.

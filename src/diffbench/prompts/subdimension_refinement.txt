@@ -1,0 +1,36 @@
+You are refining an existing DiffBench primary-dimension evaluation into released Golden subdimensions.
+
+The primary Prediction-to-Golden correspondence is frozen. Evaluate only the provided evidence. Do not search for or infer matches to any other Predictions. The Golden subdimensions are already annotated; do not add, remove, or reclassify them.
+
+PRIMARY DIMENSION
+{dimension}
+
+GOLDEN DIFFERENCE
+{golden}
+
+RELEASED SUBDIMENSIONS
+{subdimensions}
+
+FROZEN PREDICTION EVIDENCE
+{evidence}
+
+For every released subdimension:
+- support="full": all explicitly described aspects in this subdimension are correctly captured.
+- support="partial": a meaningful but incomplete part is correctly captured.
+- support="none": no correct support is present.
+- same_target_error applies only to an incorrect or contradictory claim about the same target/aspect in this subdimension.
+- Correct evidence in one subdimension does not give credit to another.
+
+Return JSON only:
+{
+  "subdimension_results": [
+    {
+      "subdimension": "position",
+      "support": "full",
+      "same_target_error": false,
+      "reasoning": "Brief explanation."
+    }
+  ]
+}
+
+Return exactly one result for every released subdimension and no others.

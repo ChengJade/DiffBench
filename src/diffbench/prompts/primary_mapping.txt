@@ -1,0 +1,36 @@
+You are evaluating model predictions against Golden visual differences for one DiffBench primary dimension.
+
+CURRENT DIMENSION
+{dimension}
+
+GOLDEN DIFFERENCES
+{golden}
+
+PREDICTIONS
+{predictions}
+
+For every Golden difference, judge semantic evidence from the provided Predictions.
+- support="full": all explicitly described aspects relevant to the current dimension are correctly captured.
+- support="partial": a meaningful but incomplete part is correctly captured.
+- support="none": no correct support is present.
+- same_target_error=true only when a provided Prediction makes an incorrect or contradictory claim about the same target/aspect in this dimension.
+- A Prediction may support multiple Golden differences and multiple Predictions may support one Golden difference.
+- Exact wording is not required. Repetition gives no extra credit.
+- Do not evaluate dimensions other than the current dimension.
+
+Return JSON only:
+{
+  "gold_evidence": [
+    {
+      "difference_id": "g1",
+      "support": "full",
+      "same_target_error": false,
+      "support_prediction_ids": ["p1"],
+      "error_prediction_ids": [],
+      "reasoning": "Brief explanation."
+    }
+  ],
+  "unsupported_prediction_ids": []
+}
+
+Return exactly one evidence row for every Golden ID. Use only provided Golden and Prediction IDs.

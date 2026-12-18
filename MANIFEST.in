@@ -1,0 +1,8 @@
+include .env.example
+include CONTRIBUTING.md
+include LICENSE
+include README.md
+include SECURITY.md
+include providers.example.toml
+recursive-include scripts *.py
+recursive-include tests *.py

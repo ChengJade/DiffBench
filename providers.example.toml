@@ -1,0 +1,45 @@
+# Provider profiles contain environment-variable names, never credential values.
+
+[providers.openai]
+adapter = "openai"
+api_key_env = "OPENAI_API_KEY"
+
+[providers.anthropic]
+adapter = "anthropic"
+api_key_env = "ANTHROPIC_API_KEY"
+
+[providers.google]
+adapter = "google"
+api_key_env = "GOOGLE_API_KEY"
+
+[providers.compat]
+adapter = "openai_compatible"
+api_key_env = "COMPAT_API_KEY"
+base_url_env = "COMPAT_API_BASE_URL"
+
+# Model aliases are the names passed to --models and used in output filenames.
+# Replace api_model values with model identifiers available to your account.
+
+[models."gpt-5.6-sol"]
+provider = "openai"
+api_model = "gpt-5.6-sol"
+protocol = "responses"
+reasoning_effort = "high"
+
+[models."example-chat-model"]
+provider = "compat"
+api_model = "vendor/model-name"
+protocol = "chat_completions"
+reasoning_effort = "none"
+
+[models."example-anthropic-model"]
+provider = "anthropic"
+api_model = "claude-sonnet-4-6"
+protocol = "messages"
+reasoning_effort = "high"
+
+[models."example-google-model"]
+provider = "google"
+api_model = "gemini-3-flash-preview"
+protocol = "generate_content"
+reasoning_effort = "none"

@@ -1,0 +1,25 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+build/
+dist/
+.env
+*.log
+outputs/
+.diffbench/
+*.diffbench.tmp
+*_diff_prediction.jsonl
+*_prediction_tags.jsonl
+*_prediction_golden_mapping.jsonl
+*_subdimension_evidence.jsonl
+*_strict_results.json
+*_strict_results.md
+
+# Local data and provider settings
+/dataset/
+/providers.toml
+.DS_Store

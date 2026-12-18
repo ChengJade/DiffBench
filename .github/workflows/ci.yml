@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install -e '.[dev]'
+      - run: ruff check .
+      - run: pytest
+      - run: python scripts/check_release.py
+      - run: python -m build --sdist
+      - name: Build wheel from sdist
+        run: |
+          python - <<'PY'
+          import tarfile
+          from pathlib import Path
+
+          sdist = next(Path("dist").glob("*.tar.gz"))
+          destination = Path("build/from-sdist")
+          destination.mkdir(parents=True)
+          with tarfile.open(sdist, "r:gz") as archive:
+              archive.extractall(destination, filter="data")
+          PY
+          python -m build --wheel --outdir dist build/from-sdist/diffbench-*
+      - run: python -m twine check --strict dist/*
+      - run: python scripts/check_release.py dist/*
+      - name: Smoke-test installed wheel
+        run: |
+          python -m venv .package-smoke
+          .package-smoke/bin/python -m pip install dist/*.whl
+          .package-smoke/bin/diffbench --help
+          .package-smoke/bin/python -m diffbench --help
+          .package-smoke/bin/python - <<'PY'
+          import diffbench
+          from diffbench.mapping import MappingConfig, map_predictions_to_golden
+          from diffbench.orchestrator import PipelineConfig, run_pipeline
+          from diffbench.prediction import PredictionRunConfig, generate_predictions
+          from diffbench.prediction_tagging import PredictionTaggingConfig, tag_predictions
+          from diffbench.subdimension_evaluation import (
+              SubdimensionEvaluationConfig,
+              evaluate_subdimensions,
+          )
+
+          assert diffbench.__version__
+          PY
