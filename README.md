@@ -2,7 +2,7 @@
 
 This is the official evaluation repository for **DiffBench**. Given a reference document and a reconstruction, a multimodal model describes the visible differences. DiffBench measures how completely and accurately those descriptions cover the annotated differences.
 
-[Project page](https://chengjade.github.io/DiffBench/) · [Dataset on Hugging Face](https://huggingface.co/datasets/JadeCheng/DiffBench) · [Evaluation prompts](src/diffbench/prompts/) · [License](LICENSE)
+[arXiv](https://arxiv.org/abs/2612.30043) · [Project page](https://chengjade.github.io/DiffBench/) · [Dataset on Hugging Face](https://huggingface.co/datasets/JadeCheng/DiffBench) · [Evaluation prompts](src/diffbench/prompts/) · [License](LICENSE)
 
 **578 document pairs** · **12,267 verified differences** · **4 dimensions** · **16 subdimensions**
 
@@ -30,11 +30,10 @@ python -m pytest -q
 
 ## Prepare the dataset
 
-Download the evaluation files from [JadeCheng/DiffBench](https://huggingface.co/datasets/JadeCheng/DiffBench). If the dataset is private, sign in with an account that has access.
+Download the evaluation files from [JadeCheng/DiffBench](https://huggingface.co/datasets/JadeCheng/DiffBench).
 
 ```bash
 python -m pip install -U huggingface_hub
-hf auth login
 hf download JadeCheng/DiffBench --repo-type dataset --local-dir dataset
 ```
 
@@ -212,7 +211,10 @@ For reproducible comparisons, record the dataset revision, code commit, model ID
   author = {Cheng, Yu and Wu, Wenshan and Jiang, Jin and Yang, Haolin and
             Huang, Yupan and Xia, Yan and Cui, Lei and Wei, Furu},
   year   = {2026},
-  url    = {https://chengjade.github.io/DiffBench/}
+  eprint = {2612.30043},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url    = {https://arxiv.org/abs/2612.30043}
 }
 ```
 
