@@ -78,7 +78,9 @@ def scan_tree() -> list[str]:
             errors.append(f"Committed .env file: {relative}")
         if relative.startswith("tests/") is False and path.name.endswith(GENERATED_SUFFIXES):
             errors.append(f"Generated artifact is not releasable: {relative}")
-        if relative.startswith("tests/") is False and path.suffix.lower() in {
+        # Only the project page's named WebP previews belong in the source tree.
+        gallery_preview = re.fullmatch(r"docs/images/[0-9]+-(ref|cand|thumb)\.webp", relative)
+        if not gallery_preview and not relative.startswith("tests/") and path.suffix.lower() in {
             ".png",
             ".jpg",
             ".jpeg",
